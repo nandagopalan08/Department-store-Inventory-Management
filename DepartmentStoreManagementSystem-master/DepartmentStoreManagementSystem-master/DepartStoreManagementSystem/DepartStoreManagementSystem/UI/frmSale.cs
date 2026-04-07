@@ -8,7 +8,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Transactions;
 using System.Windows.Forms;
 
 namespace DepartStoreManagementSystem.UI
@@ -43,18 +42,7 @@ namespace DepartStoreManagementSystem.UI
             cm.Items.Add("Export to Excel (.csv)", null, (s, ev) => { DepartStoreManagementSystem.Class.ExportHelper.ExportToExcel(dataGridViewSale, "SalesReport"); });
             dataGridViewSale.ContextMenuStrip = cm;
 
-            // Add visible Export Report Button
-            Button btnReport = new Button();
-            btnReport.Text = "Generate Report";
-            btnReport.Size = new Size(180, 40);
-            btnReport.BackColor = Color.FromArgb(46, 204, 113);
-            btnReport.ForeColor = Color.White;
-            btnReport.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            btnReport.FlatStyle = FlatStyle.Flat;
-            btnReport.Location = new Point(480, 500); // Placed near Save button
-            btnReport.Click += (s, ev) => { DepartStoreManagementSystem.Class.ExportHelper.ExportToExcel(dataGridViewSale, "SalesReport"); };
-            this.Controls.Add(btnReport);
-            btnReport.BringToFront();
+
         }
 
         private void textBoxProductID_TextChanged(object sender, EventArgs e)
@@ -112,60 +100,6 @@ namespace DepartStoreManagementSystem.UI
             textBoxTotal.Text = "";
         }
 
-        private void buttonSave_Click(object sender, EventArgs e)
-        {
-            //MessageBox.Show("I am Clicked");
-            TransactionClass transaction = new TransactionClass();
-            transaction.TransactionType = labelSale.Text.Trim();
-            transaction.TransactioDate = DateTime.Now;
-            transaction.SysUser = "Admin";
-            transaction.GrandTotal = decimal.Parse(labelGrandTotal.Text);
-            transaction.TransactionDetails = dtTransaction;
-
-            bool success = false;
-            using (TransactionScope scope = new TransactionScope())
-            {
-                int transactionID = -1;
-                bool w = transactionDAL.Insert_Transaction(transaction, out transactionID);//Error in this section
-
-                for (int i = 0; i < dtTransaction.Rows.Count; i++)
-                {
-                    int ProductID = int.Parse(dtTransaction.Rows[i][0].ToString());
-                    //string ProductName = dtTransaction.Rows[i][1].ToString();
-                    decimal Rate = decimal.Parse(dtTransaction.Rows[i][2].ToString());
-                    decimal Quantity = decimal.Parse(dtTransaction.Rows[i][3].ToString());
-                    decimal Discount = decimal.Parse(dtTransaction.Rows[i][4].ToString());
-                    decimal Tax = decimal.Parse(dtTransaction.Rows[i][5].ToString());
-                    decimal Total = decimal.Parse(dtTransaction.Rows[i][6].ToString());
-
-                    TransactionDetails td = new TransactionDetails();
-                    td.TransactionID = transactionID;
-                    td.ProductID = ProductID;
-                    td.Rate = Rate;
-                    td.Quantity = Quantity;
-                    td.Discount = Discount;
-                    td.Tax = Tax;
-                    td.Total = Total;
-                    bool x = invDAL.Decrease_Inventory(ProductID, Quantity); //For Decreasing Product Quantity
-                    bool y = transactionDAL.Insert_TransactionDetails(td);
-                    success = w && x && y; // DO this after solving error
-                                      //success = y; //Comment this after solving error
-
-                }
-                if (success == true)
-                {
-                    scope.Complete();
-                    MessageBox.Show("Sale Transaction Completed.");
-                }
-                else
-                {
-                    MessageBox.Show("Sale Transaction Failed.");
-                }
-            }
-            //Print Function Here
-            //MessageBox.Show("Print Me");
-        }
-
         private void dataGridViewSale_RowHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             int rowIndex = e.RowIndex;
@@ -208,6 +142,11 @@ namespace DepartStoreManagementSystem.UI
             Graphics mg = Graphics.FromImage(bmp);
             mg.CopyFromScreen(this.Location.X, this.Location.Y, 0, 0, this.Size);
             printPreviewDialogSale.ShowDialog();
+        }
+
+        private void buttonExportReport_Click(object sender, EventArgs e)
+        {
+            DepartStoreManagementSystem.Class.ExportHelper.ExportToExcel(dataGridViewSale, "SalesReport");
         }
     }
 }

@@ -232,7 +232,7 @@ namespace DepartStoreManagementSystem.DAL
                     fullname = username;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 fullname = username;
             }

@@ -16,6 +16,8 @@ namespace DepartStoreManagementSystem.UI
 
         private void frmHome_Load(object sender, EventArgs e)
         {
+            ThemeManager.ApplyTheme(this);
+            
             UserDAL userDal = new UserDAL();
             string username = frmLogin.username;
             string usertype = frmLogin.usertype;
@@ -128,23 +130,46 @@ namespace DepartStoreManagementSystem.UI
             p.Location = loc;
             p.BackColor = bg;
             p.BorderStyle = BorderStyle.None;
+            p.Tag = loc; // For hover effect
+            
+            // Add shadow/border effect
+            Panel shadow = new Panel();
+            shadow.Size = new Size(220, 120);
+            shadow.Location = new Point(0, 0);
+            shadow.BackColor = Color.FromArgb(50, 0, 0, 0);
+            shadow.BorderStyle = BorderStyle.None;
 
             Label lblTitle = new Label();
             lblTitle.Text = title;
             lblTitle.ForeColor = Color.White;
-            lblTitle.Font = new Font("Segoe UI", 12, FontStyle.Regular);
-            lblTitle.Location = new Point(15, 15);
+            lblTitle.Font = new Font("Segoe UI", 11, FontStyle.Regular);
+            lblTitle.Location = new Point(15, 12);
             lblTitle.AutoSize = true;
+            lblTitle.BackColor = Color.Transparent;
 
             Label lblCount = new Label();
             lblCount.Text = count;
             lblCount.ForeColor = Color.White;
-            lblCount.Font = new Font("Segoe UI", 36, FontStyle.Bold);
-            lblCount.Location = new Point(10, 45);
+            lblCount.Font = new Font("Segoe UI", 40, FontStyle.Bold);
+            lblCount.Location = new Point(10, 40);
             lblCount.AutoSize = true;
+            lblCount.BackColor = Color.Transparent;
 
             p.Controls.Add(lblTitle);
             p.Controls.Add(lblCount);
+            
+            // Add hover effect
+            p.MouseEnter += (s, e) =>
+            {
+                p.Size = new Size(230, 125);
+                p.Location = new Point(loc.X - 5, loc.Y - 5);
+            };
+            p.MouseLeave += (s, e) =>
+            {
+                p.Size = new Size(220, 120);
+                p.Location = loc;
+            };
+
             return p;
         }
 

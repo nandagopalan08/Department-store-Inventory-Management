@@ -29,15 +29,23 @@ namespace DepartStoreManagementSystem.UI
 
     public static class ThemeManager
     {
+        // Dark Theme Color Palette
+        private static readonly Color DarkBackground = Color.FromArgb(30, 35, 45);      // Very dark blue-gray
+        private static readonly Color DarkSurface = Color.FromArgb(45, 50, 65);         // Dark surface
+        private static readonly Color DarkAccent = Color.FromArgb(70, 130, 180);        // Steel blue (Steel Blue)
+        private static readonly Color DarkAccentHover = Color.FromArgb(100, 160, 210);  // Lighter steel blue
+        private static readonly Color TextPrimary = Color.FromArgb(230, 235, 245);      // Light text
+        private static readonly Color TextSecondary = Color.FromArgb(180, 190, 210);    // Secondary text
+        private static readonly Color BorderColor = Color.FromArgb(60, 70, 85);         // Dark borders
+        private static readonly Color SelectionColor = Color.FromArgb(70, 130, 180);    // Selection color
+
         public static void ApplyTheme(Form form)
         {
-            form.BackColor = Color.FromArgb(245, 246, 250);
-            form.ForeColor = Color.FromArgb(47, 54, 64);
+            // Main form styling
+            form.BackColor = DarkBackground;
+            form.ForeColor = TextPrimary;
             form.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
-            if (form.StartPosition != FormStartPosition.CenterScreen)
-            {
-                form.StartPosition = FormStartPosition.CenterScreen;
-            }
+            form.StartPosition = FormStartPosition.CenterScreen;
 
             ApplyThemeRecursive(form.Controls);
         }
@@ -50,53 +58,87 @@ namespace DepartStoreManagementSystem.UI
                 {
                     Button btn = (Button)control;
                     btn.FlatStyle = FlatStyle.Flat;
-                    btn.FlatAppearance.BorderSize = 0;
-                    btn.BackColor = Color.FromArgb(64, 115, 158);
-                    btn.ForeColor = Color.White;
+                    btn.FlatAppearance.BorderSize = 1;
+                    btn.FlatAppearance.BorderColor = DarkAccent;
+                    btn.BackColor = DarkAccent;
+                    btn.ForeColor = TextPrimary;
                     btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
                     btn.Cursor = Cursors.Hand;
+                    btn.Padding = new Padding(8, 6, 8, 6);
+                    
+                    // Hover effect
+                    btn.MouseEnter += (s, e) => {
+                        btn.BackColor = DarkAccentHover;
+                    };
+                    btn.MouseLeave += (s, e) => {
+                        btn.BackColor = DarkAccent;
+                    };
                 }
                 else if (control is TextBox)
                 {
                     TextBox txt = (TextBox)control;
-                    txt.BackColor = Color.White;
-                    txt.ForeColor = Color.Black;
+                    txt.BackColor = DarkSurface;
+                    txt.ForeColor = TextPrimary;
                     txt.BorderStyle = BorderStyle.FixedSingle;
+                    txt.Font = new Font("Segoe UI", 10F);
                 }
                 else if (control is ComboBox)
                 {
                     ComboBox cmb = (ComboBox)control;
-                    cmb.BackColor = Color.White;
-                    cmb.ForeColor = Color.Black;
+                    cmb.BackColor = DarkSurface;
+                    cmb.ForeColor = TextPrimary;
                     cmb.FlatStyle = FlatStyle.Flat;
+                    cmb.Font = new Font("Segoe UI", 10F);
                 }
                 else if (control is DataGridView)
                 {
                     DataGridView dgv = (DataGridView)control;
-                    dgv.BackgroundColor = Color.White;
+                    dgv.BackgroundColor = DarkBackground;
                     dgv.BorderStyle = BorderStyle.None;
-                    dgv.DefaultCellStyle.BackColor = Color.White;
-                    dgv.DefaultCellStyle.ForeColor = Color.Black;
-                    dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 230, 240);
-                    dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
-                    dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(64, 115, 158);
-                    dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+                    dgv.GridColor = BorderColor;
+                    
+                    // Default cell styling
+                    dgv.DefaultCellStyle.BackColor = DarkSurface;
+                    dgv.DefaultCellStyle.ForeColor = TextPrimary;
+                    dgv.DefaultCellStyle.SelectionBackColor = SelectionColor;
+                    dgv.DefaultCellStyle.SelectionForeColor = TextPrimary;
+                    dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+                    
+                    // Row header styling
+                    dgv.RowHeadersDefaultCellStyle.BackColor = BorderColor;
+                    dgv.RowHeadersDefaultCellStyle.ForeColor = TextSecondary;
+                    
+                    // Column header styling
+                    dgv.ColumnHeadersDefaultCellStyle.BackColor = DarkAccent;
+                    dgv.ColumnHeadersDefaultCellStyle.ForeColor = TextPrimary;
+                    dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
                     dgv.EnableHeadersVisualStyles = false;
-                    dgv.GridColor = Color.FromArgb(220, 220, 220);
                     dgv.RowHeadersVisible = false;
+                    dgv.AllowUserToResizeRows = false;
+                    
+                    // Alternate row color for better readability
+                    dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(50, 56, 75);
                 }
                 else if (control is MenuStrip)
                 {
                     MenuStrip menu = (MenuStrip)control;
-                    menu.BackColor = Color.FromArgb(64, 115, 158);
-                    menu.ForeColor = Color.White;
-                    menu.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                    menu.BackColor = DarkSurface;
+                    menu.ForeColor = TextPrimary;
+                    menu.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+                    menu.Padding = new Padding(5);
+                }
+                else if (control is Panel)
+                {
+                    Panel pnl = (Panel)control;
+                    pnl.BackColor = DarkBackground;
+                    pnl.ForeColor = TextPrimary;
                 }
                 else if (control is Label)
                 {
                     Label lbl = (Label)control;
-                    lbl.ForeColor = Color.FromArgb(47, 54, 64);
+                    lbl.ForeColor = TextPrimary;
                     lbl.BackColor = Color.Transparent;
+                    lbl.Font = new Font("Segoe UI", 10F);
                 }
 
                 if (control.HasChildren)

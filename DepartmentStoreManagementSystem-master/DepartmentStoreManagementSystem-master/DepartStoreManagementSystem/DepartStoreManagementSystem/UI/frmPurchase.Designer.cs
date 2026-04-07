@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPurchase));
             this.buttonPrint = new System.Windows.Forms.Button();
-            this.buttonSave = new System.Windows.Forms.Button();
             this.labelTotal = new System.Windows.Forms.Label();
             this.textBoxTax = new System.Windows.Forms.TextBox();
             this.labelTax = new System.Windows.Forms.Label();
@@ -66,19 +65,6 @@
             this.buttonPrint.Text = "PRINT";
             this.buttonPrint.UseVisualStyleBackColor = false;
             this.buttonPrint.Click += new System.EventHandler(this.buttonPrint_Click);
-            // 
-            // buttonSave
-            // 
-            this.buttonSave.BackColor = System.Drawing.Color.ForestGreen;
-            this.buttonSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonSave.ForeColor = System.Drawing.Color.White;
-            this.buttonSave.Location = new System.Drawing.Point(115, 409);
-            this.buttonSave.Name = "buttonSave";
-            this.buttonSave.Size = new System.Drawing.Size(209, 44);
-            this.buttonSave.TabIndex = 34;
-            this.buttonSave.Text = "SAVE";
-            this.buttonSave.UseVisualStyleBackColor = false;
-            this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
             // labelTotal
             // 
@@ -281,7 +267,6 @@
             this.Controls.Add(this.textBoxTotal);
             this.Controls.Add(this.labelProductName);
             this.Controls.Add(this.buttonPrint);
-            this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.labelTotal);
             this.Controls.Add(this.textBoxTax);
             this.Controls.Add(this.labelTax);
@@ -308,7 +293,6 @@
         #endregion
 
         private System.Windows.Forms.Button buttonPrint;
-        private System.Windows.Forms.Button buttonSave;
         private System.Windows.Forms.Label labelTotal;
         private System.Windows.Forms.TextBox textBoxTax;
         private System.Windows.Forms.Label labelTax;

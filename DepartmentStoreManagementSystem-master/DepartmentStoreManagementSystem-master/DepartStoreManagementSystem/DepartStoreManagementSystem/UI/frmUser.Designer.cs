@@ -44,7 +44,6 @@
             this.labelPassword = new System.Windows.Forms.Label();
             this.labelUserType = new System.Windows.Forms.Label();
             this.comboBoxUserType = new System.Windows.Forms.ComboBox();
-            this.buttonSave = new System.Windows.Forms.Button();
             this.buttonDelete = new System.Windows.Forms.Button();
             this.txtSearch = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUsers)).BeginInit();
@@ -202,19 +201,6 @@
             this.comboBoxUserType.Size = new System.Drawing.Size(209, 24);
             this.comboBoxUserType.TabIndex = 15;
             // 
-            // buttonSave
-            // 
-            this.buttonSave.BackColor = System.Drawing.Color.ForestGreen;
-            this.buttonSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonSave.ForeColor = System.Drawing.Color.White;
-            this.buttonSave.Location = new System.Drawing.Point(113, 360);
-            this.buttonSave.Name = "buttonSave";
-            this.buttonSave.Size = new System.Drawing.Size(209, 44);
-            this.buttonSave.TabIndex = 16;
-            this.buttonSave.Text = "SAVE";
-            this.buttonSave.UseVisualStyleBackColor = false;
-            this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
-            // 
             // buttonDelete
             // 
             this.buttonDelete.BackColor = System.Drawing.Color.Firebrick;
@@ -244,7 +230,6 @@
             this.ClientSize = new System.Drawing.Size(926, 481);
             this.Controls.Add(this.txtSearch);
             this.Controls.Add(this.buttonDelete);
-            this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.comboBoxUserType);
             this.Controls.Add(this.labelUserType);
             this.Controls.Add(this.textBoxPassword);
@@ -289,7 +274,6 @@
         private System.Windows.Forms.Label labelPassword;
         private System.Windows.Forms.Label labelUserType;
         private System.Windows.Forms.ComboBox comboBoxUserType;
-        private System.Windows.Forms.Button buttonSave;
         private System.Windows.Forms.Button buttonDelete;
         private System.Windows.Forms.TextBox txtSearch;
     }

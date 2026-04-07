@@ -35,7 +35,7 @@
             this.textBoxTotal = new System.Windows.Forms.TextBox();
             this.labelProductName = new System.Windows.Forms.Label();
             this.buttonPrint = new System.Windows.Forms.Button();
-            this.buttonSave = new System.Windows.Forms.Button();
+            this.buttonExportReport = new System.Windows.Forms.Button();
             this.labelTotal = new System.Windows.Forms.Label();
             this.textBoxTax = new System.Windows.Forms.TextBox();
             this.labelTax = new System.Windows.Forms.Label();
@@ -117,24 +117,26 @@
             this.buttonPrint.UseVisualStyleBackColor = false;
             this.buttonPrint.Click += new System.EventHandler(this.buttonPrint_Click);
             // 
-            // buttonSave
+            // buttonExportReport
             // 
-            this.buttonSave.BackColor = System.Drawing.Color.ForestGreen;
-            this.buttonSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonSave.ForeColor = System.Drawing.Color.White;
-            this.buttonSave.Location = new System.Drawing.Point(116, 413);
-            this.buttonSave.Name = "buttonSave";
-            this.buttonSave.Size = new System.Drawing.Size(209, 44);
-            this.buttonSave.TabIndex = 57;
-            this.buttonSave.Text = "SAVE";
-            this.buttonSave.UseVisualStyleBackColor = false;
-            this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
+            this.buttonExportReport.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(150)))), ((int)(((byte)(243)))));
+            this.buttonExportReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonExportReport.FlatAppearance.BorderSize = 0;
+            this.buttonExportReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonExportReport.ForeColor = System.Drawing.Color.White;
+            this.buttonExportReport.Location = new System.Drawing.Point(562, 413);
+            this.buttonExportReport.Name = "buttonExportReport";
+            this.buttonExportReport.Size = new System.Drawing.Size(209, 44);
+            this.buttonExportReport.TabIndex = 65;
+            this.buttonExportReport.Text = "EXPORT REPORT";
+            this.buttonExportReport.UseVisualStyleBackColor = false;
+            this.buttonExportReport.Click += new System.EventHandler(this.buttonExportReport_Click);
             // 
             // labelTotal
             // 
             this.labelTotal.AutoSize = true;
             this.labelTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelTotal.Location = new System.Drawing.Point(16, 336);
+            this.labelTotal.Location = new System.Drawing.Point(16, 333);
             this.labelTotal.Name = "labelTotal";
             this.labelTotal.Size = new System.Drawing.Size(39, 16);
             this.labelTotal.TabIndex = 56;
@@ -154,7 +156,7 @@
             // 
             this.labelTax.AutoSize = true;
             this.labelTax.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelTax.Location = new System.Drawing.Point(16, 327);
+            this.labelTax.Location = new System.Drawing.Point(16, 291);
             this.labelTax.Name = "labelTax";
             this.labelTax.Size = new System.Drawing.Size(31, 16);
             this.labelTax.TabIndex = 54;
@@ -211,7 +213,7 @@
             // 
             this.labelRate.AutoSize = true;
             this.labelRate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelRate.Location = new System.Drawing.Point(16, 205);
+            this.labelRate.Location = new System.Drawing.Point(16, 168);
             this.labelRate.Name = "labelRate";
             this.labelRate.Size = new System.Drawing.Size(37, 16);
             this.labelRate.TabIndex = 48;
@@ -281,11 +283,10 @@
             this.Controls.Add(this.textBoxTotal);
             this.Controls.Add(this.labelProductName);
             this.Controls.Add(this.buttonPrint);
-            this.Controls.Add(this.buttonSave);
+            this.Controls.Add(this.buttonExportReport);
             this.Controls.Add(this.labelTotal);
             this.Controls.Add(this.textBoxTax);
             this.Controls.Add(this.labelTax);
-            this.Controls.Add(this.textBoxDiscount);
             this.Controls.Add(this.labelDiscount);
             this.Controls.Add(this.textBoxQuantity);
             this.Controls.Add(this.labelQty);
@@ -313,7 +314,7 @@
         private System.Windows.Forms.TextBox textBoxTotal;
         private System.Windows.Forms.Label labelProductName;
         private System.Windows.Forms.Button buttonPrint;
-        private System.Windows.Forms.Button buttonSave;
+        private System.Windows.Forms.Button buttonExportReport;
         private System.Windows.Forms.Label labelTotal;
         private System.Windows.Forms.TextBox textBoxTax;
         private System.Windows.Forms.Label labelTax;

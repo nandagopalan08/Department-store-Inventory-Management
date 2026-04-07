@@ -30,7 +30,6 @@
         {
             this.dataGridViewProduct = new System.Windows.Forms.DataGridView();
             this.buttonDelete = new System.Windows.Forms.Button();
-            this.buttonSave = new System.Windows.Forms.Button();
             this.comboBoxCategory = new System.Windows.Forms.ComboBox();
             this.labelCategory = new System.Windows.Forms.Label();
             this.textBoxRate = new System.Windows.Forms.TextBox();
@@ -67,19 +66,6 @@
             this.buttonDelete.Text = "DELETE";
             this.buttonDelete.UseVisualStyleBackColor = false;
             this.buttonDelete.Click += new System.EventHandler(this.buttonDelete_Click);
-            // 
-            // buttonSave
-            // 
-            this.buttonSave.BackColor = System.Drawing.Color.ForestGreen;
-            this.buttonSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonSave.ForeColor = System.Drawing.Color.White;
-            this.buttonSave.Location = new System.Drawing.Point(114, 256);
-            this.buttonSave.Name = "buttonSave";
-            this.buttonSave.Size = new System.Drawing.Size(209, 44);
-            this.buttonSave.TabIndex = 32;
-            this.buttonSave.Text = "SAVE";
-            this.buttonSave.UseVisualStyleBackColor = false;
-            this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
             // comboBoxCategory
             // 
@@ -210,7 +196,6 @@
             this.Controls.Add(this.labelQuantity);
             this.Controls.Add(this.labelProducts);
             this.Controls.Add(this.buttonDelete);
-            this.Controls.Add(this.buttonSave);
             this.Controls.Add(this.comboBoxCategory);
             this.Controls.Add(this.labelCategory);
             this.Controls.Add(this.textBoxRate);
@@ -234,7 +219,6 @@
 
         private System.Windows.Forms.DataGridView dataGridViewProduct;
         private System.Windows.Forms.Button buttonDelete;
-        private System.Windows.Forms.Button buttonSave;
         private System.Windows.Forms.ComboBox comboBoxCategory;
         private System.Windows.Forms.Label labelCategory;
         private System.Windows.Forms.TextBox textBoxRate;

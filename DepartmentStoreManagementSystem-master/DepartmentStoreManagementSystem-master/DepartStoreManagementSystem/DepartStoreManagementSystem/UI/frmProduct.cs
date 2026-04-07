@@ -106,6 +106,7 @@ namespace DepartStoreManagementSystem.UI
 
         private void frmProduct_Load(object sender, EventArgs e)
         {
+            ThemeManager.ApplyTheme(this);
             ProductDAL dal = new ProductDAL();
             DataTable dt = dal.Select_Product();
             dataGridViewProduct.DataSource = dt;
